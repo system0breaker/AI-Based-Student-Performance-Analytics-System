@@ -1,0 +1,32 @@
+Student at-risk model - training report
+
+Data source : Synthetic data (generate_synthetic_data.py, 800 rows, seed 42)
+Rows        : 800 (251 at-risk, 31.4%)
+Split       : 640 train / 160 test, stratified, random_state=42
+
+Recall on the at-risk class is the number we optimise for: every
+at-risk student the model misses is one nobody reaches out to.
+
+Logistic Regression (primary model)
+-----------------------------------
+  Recall (at-risk)    0.9200   <- primary metric
+  Precision (at-risk) 0.8070
+  F1 (at-risk)        0.8598
+  Accuracy            0.9062
+
+  Confusion matrix      predicted
+                     not-risk  at-risk
+    actual not-risk        99       11
+    actual at-risk          4       46
+
+Decision Tree, max_depth=5 (baseline)
+-------------------------------------
+  Recall (at-risk)    0.7800   <- primary metric
+  Precision (at-risk) 0.8125
+  F1 (at-risk)        0.7959
+  Accuracy            0.8750
+
+  Confusion matrix      predicted
+                     not-risk  at-risk
+    actual not-risk       101        9
+    actual at-risk         11       39

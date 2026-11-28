@@ -1,0 +1,28 @@
+# Build targets
+target/
+**/target/
+
+# Python cache & venv
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+**/.venv/
+env/
+venv/
+
+# IDE configurations
+.idea/
+.vscode/
+*.iml
+
+# Environment variables
+.env
+
+# Raw datasets (keep processed and model binaries)
+data/raw/*.csv
+**/data/raw/*.csv
+
+# Note: models/*.pkl and feature_names.json are intentionally tracked!
+

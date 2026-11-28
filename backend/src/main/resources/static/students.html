@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students · Student Performance Analytics</title>
+  <script>try { var t = localStorage.getItem('sps-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Directory</div>
+        <h1>Students</h1>
+        <p class="sub" id="summary">Loading…</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="export" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Export CSV
+        </button>
+      </div>
+    </header>
+
+    <article class="card">
+      <div class="toolbar">
+        <div class="input-wrap grow">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <label class="sr-only" for="search">Search by name or roll number</label>
+          <input class="input" id="search" type="search" placeholder="Search name or roll number" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <label class="sr-only" for="f-semester">Semester</label>
+        <select class="input" id="f-semester"><option value="">All semesters</option></select>
+        <label class="sr-only" for="f-branch">Branch</label>
+        <select class="input" id="f-branch"><option value="">All branches</option></select>
+      </div>
+
+      <div class="chips" id="risk-chips" role="group" aria-label="Filter by risk" style="margin-bottom: 1rem"></div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Students with attendance, marks and latest risk. Column headers sort the table.</caption>
+          <thead>
+            <tr>
+              <th data-sort="rollNo"><button type="button">Roll no <span class="arrow">↕</span></button></th>
+              <th data-sort="name"><button type="button">Name <span class="arrow">↕</span></button></th>
+              <th class="opt" data-sort="branch"><button type="button">Branch <span class="arrow">↕</span></button></th>
+              <th class="num" data-sort="attendancePercent"><button type="button">Attendance <span class="arrow">↕</span></button></th>
+              <th class="num" data-sort="avgInternal"><button type="button">Avg internal <span class="arrow">↕</span></button></th>
+              <th class="num opt" data-sort="prevCgpa"><button type="button">CGPA <span class="arrow">↕</span></button></th>
+              <th class="num" data-sort="backlogs"><button type="button">Backlogs <span class="arrow">↕</span></button></th>
+              <th data-sort="probability"><button type="button">Risk <span class="arrow">↕</span></button></th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td colspan="8"><div class="skeleton" style="height: 240px"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <span id="page-info"></span>
+        <div class="btns">
+          <button class="btn btn-ghost" id="prev" type="button">← Previous</button>
+          <button class="btn btn-ghost" id="next" type="button">Next →</button>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/students.js"></script>
+</body>
+</html>

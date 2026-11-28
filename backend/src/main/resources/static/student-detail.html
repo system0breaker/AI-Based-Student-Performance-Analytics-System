@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student report · Student Performance Analytics</title>
+  <script>try { var t = localStorage.getItem('sps-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="eyebrow">Student report</div>
+        <a href="/students.html" id="back" class="small" data-staff hidden>← All students</a>
+      </div>
+    </header>
+
+    <div id="content">
+      <article class="card"><div class="skeleton" style="height: 140px"></div></article>
+    </div>
+  </main>
+</div>
+
+<template id="report">
+  <article class="card">
+    <div class="profile">
+      <span class="avatar lg" id="p-avatar" aria-hidden="true"></span>
+      <div>
+        <h1 id="p-name"></h1>
+        <div class="facts" id="p-facts"></div>
+      </div>
+      <div class="gauge" id="p-gauge"></div>
+    </div>
+  </article>
+
+  <section class="grid grid-2" style="margin-top: 1.1rem">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>Why this risk level</h2>
+          <p id="why-sub">What pushed the latest prediction up or down.</p>
+        </div>
+      </div>
+      <div id="why"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>Risk over time</h2>
+          <p id="trend-sub">Every prediction run is kept, so you can see the trajectory.</p>
+        </div>
+      </div>
+      <div class="chart-box short"><canvas id="chart-trend" role="img" aria-label="Risk probability over time"></canvas></div>
+      <div class="legend" id="legend-trend"></div>
+    </article>
+
+    <article class="card span-2" id="whatif-card">
+      <div class="card-head">
+        <div>
+          <h2>What if…</h2>
+          <p id="whatif-sub">Drag a slider to see how the risk would change. Nothing is saved.</p>
+        </div>
+        <button class="btn btn-ghost" id="whatif-reset" type="button">Reset</button>
+      </div>
+      <div class="whatif">
+        <div class="sliders" id="sliders"></div>
+        <div class="whatif-result" aria-live="polite">
+          <div class="gauge" id="whatif-gauge" style="margin: 0 auto"></div>
+          <p class="verdict" id="whatif-verdict">Move a slider to see how the risk would change.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>Marks by subject</h2>
+          <p>Internals and lab out of 20, assignments out of 10. <span class="mark-low">Low</span> = under 40%.</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="marks"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>Attendance by subject</h2>
+          <p>The tick marks the 75% requirement.</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="attendance"></div>
+    </article>
+  </section>
+</template>
+
+<script src="/js/api.js"></script>
+<script src="/js/student-detail.js"></script>
+</body>
+</html>

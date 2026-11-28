@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in · Student Performance Analytics</title>
+  <script>try { var t = localStorage.getItem('sps-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login">
+  <section class="login-art" aria-hidden="true">
+    <span class="brand">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Student Performance<small>EARLY WARNING</small></span>
+    </span>
+    <div>
+      <h1>Spot the students who are slipping - while there's still time to help.</h1>
+      <p>Attendance, internals and history go in. A risk score and the reasons behind it come out, for every student, every week.</p>
+    </div>
+    <div>
+      <div class="art-grid" id="art-grid"></div>
+      <div class="art-legend">
+        <span><span style="color: var(--risk-high)">▲</span> High</span>
+        <span><span style="color: var(--risk-medium)">◆</span> Medium</span>
+        <span><span style="color: var(--risk-low)">●</span> Low</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="login-panel">
+    <div class="login-box">
+      <div>
+        <h2>Sign in</h2>
+        <p class="muted small" style="margin-top: .3rem">Use your college email and password.</p>
+      </div>
+
+      <div id="login-message" class="login-message" role="alert"></div>
+
+      <form id="login-form" action="/login" method="POST" style="display: flex; flex-direction: column; gap: 1rem">
+        <input type="hidden" name="_csrf" id="csrf">
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" placeholder="you@college.edu" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input class="input" type="password" id="password" name="password" autocomplete="current-password" required style="padding-left: .8rem; padding-right: 4.2rem">
+            <button class="btn btn-quiet pw-toggle" type="button" id="pw-toggle" aria-pressed="false" style="min-height: 30px; padding: .2rem .6rem; font-size: .78rem">Show</button>
+          </div>
+          <span class="caps" id="caps" hidden>Caps Lock is on</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submit">Sign in</button>
+      </form>
+
+      <!-- Demo accounts from data.sql. Remove this block for a real deployment. -->
+      <div class="demo">
+        <p>Try a demo account</p>
+        <div class="chips">
+          <button class="chip" type="button" data-email="admin@college.edu" data-password="admin123">Admin</button>
+          <button class="chip" type="button" data-email="prof.sharma@college.edu" data-password="faculty123">Faculty</button>
+          <button class="chip" type="button" data-email="rahul.kumar@college.edu" data-password="student123">Student</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/login.js"></script>
+</body>
+</html>

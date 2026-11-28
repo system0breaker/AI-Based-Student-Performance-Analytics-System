@@ -1,0 +1,11 @@
+[
+  "attendance_percent",
+  "internal1_avg",
+  "internal2_avg",
+  "internal3_avg",
+  "assignment_avg",
+  "lab_avg",
+  "prev_cgpa",
+  "backlogs",
+  "study_hours_per_week"
+]

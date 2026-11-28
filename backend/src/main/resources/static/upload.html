@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload data · Student Performance Analytics</title>
+  <script>try { var t = localStorage.getItem('sps-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Data</div>
+        <h1>Upload CSV files</h1>
+        <p class="sub">Go left to right: marks and attendance refer to students by roll number, so students come first.
+          Re-uploading a file updates existing rows instead of duplicating them.</p>
+      </div>
+    </header>
+
+    <div id="after-upload"></div>
+
+    <section class="steps" id="steps"></section>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/upload.js"></script>
+</body>
+</html>
